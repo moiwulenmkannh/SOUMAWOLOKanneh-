@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="Connect with plumbing customers and verified plumbers across Liberia through SOUMAWOLOKanneh." />
+  <title>SOUMAWOLOKanneh | Trusted Plumbing Network</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #25d366;
+      --warning: #f59e0b;
+      --danger: #dc2626;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    button, input, textarea { font: inherit; }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: #38bdf8; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+    nav button {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    nav button:hover, nav button.active { background: #38bdf8; color: #093256; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 0.75rem; }
+    .hero p { max-width: 700px; margin: 0 auto 1.5rem; color: #e2e8f0; }
+    .contact-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-whatsapp { background: var(--accent); color: #fff; }
+    .btn-whatsapp:hover { background: #1ebe57; }
+    .btn-momo { background: #facc15; color: #1e293b; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      overflow-wrap: anywhere;
+    }
+    .card h2, .card h3 { margin-bottom: 1rem; color: var(--primary); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.92rem; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .form-group textarea { resize: vertical; }
+    .badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .alert { padding: 0.9rem 1.2rem; border-radius: 8px; margin-bottom: 1.2rem; background: #e0f2fe; color: #075985; border-left: 4px solid var(--primary); }
+    .muted { color: var(--muted); }
+
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 2rem 1rem; margin-top: 3rem; font-size: 0.9rem; }
+    footer a { color: #38bdf8; text-decoration: none; margin: 0 0.5rem; cursor: pointer; }
+    @media (max-width: 680px) {
+      header { padding: 1rem; }
+      nav { width: 100%; }
+      nav button { flex: 1 1 auto; }
+      .container { margin: 1.25rem auto; }
+      .hero { padding: 2rem 1rem; }
+      .contact-bar > * { width: 100%; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">SOUMAWOLO<span>Kanneh</span></div>
+    <nav aria-label="Main navigation">
+      <button class="active" onclick="showSection('home', this)">Home</button>
+      <button onclick="showSection('directory', this)">Plumbers &amp; Jobs</button>
+      <button onclick="showSection('customer', this)">Customer Portal</button>
+      <button onclick="showSection('plumber', this)">Plumber Portal</button>
+      <button onclick="showSection('admin', this)">Admin Control</button>
+      <button onclick="showSection('legal', this)">Legal &amp; Terms</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="section active">
+      <div class="hero">
+        <h1>Reliable Plumbing Services Across Liberia</h1>
+        <p>Connecting verified plumbers with customers. Every plumber and job posting is personally reviewed and approved by Admin before going live.</p>
+        <div class="contact-bar">
+          <a class="btn btn-whatsapp" href="https://wa.me/231555828469" target="_blank" rel="noopener noreferrer">💬 WhatsApp Admin: +231 555 828 469</a>
+          <div class="btn btn-momo">📱 Mobile Money: +231 776 008 451 (Moiwulen M Kanneh)</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>For Customers</h3>
+          <p>Create your profile and upload the plumbing work you need done. Once approved by Admin, verified plumbers can connect with you.</p><br />
+          <button class="btn btn-primary" onclick="showSection('customer')">Post a Plumbing Job</button>
+        </div>
+        <div class="card">
+          <h3>For Plumbers</h3>
+          <p>Register your profile and upload your eligibility/credentials. Admin will verify your documents before your profile is visible to customers.</p><br />
+          <button class="btn btn-primary" onclick="showSection('plumber')">Register as a Plumber</button>
+        </div>
+        <div class="card">
+          <h3>Admin-Verified Safety</h3>
+          <p>No unverified profiles. All payments and service connections are coordinated transparently through our official Mobile Money and WhatsApp channels.</p><br />
+          <button class="btn btn-primary" onclick="showSection('legal')">Read Legal &amp; Safety Policy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" class="section">
+      <h2>Approved Plumbers</h2>
+      <p class="muted" style="margin-bottom: 1rem;">Only plumbers verified and approved by Moiwulen M Kanneh appear here.</p>
+      <div id="approved-plumbers-list" class="grid" style="margin-bottom: 2.5rem;"></div>
+      <h2>Approved Customer Jobs</h2>
+      <p class="muted" style="margin-bottom: 1rem;">Available plumbing work approved by Admin.</p>
+      <div id="approved-jobs-list" class="grid"></div>
+    </section>
+
+    <section id="customer" class="section">
+      <div class="card" style="max-width: 650px; margin: auto;">
+        <h2>Customer Profile &amp; Job Upload</h2>
+        <div class="alert">Your profile and job post will be reviewed by Admin before appearing publicly.</div>
+        <form id="customerForm">
+          <div class="form-group"><label for="custName">Full Name *</label><input type="text" id="custName" required maxlength="100" placeholder="e.g., John Doe" /></div>
+          <div class="form-group"><label for="custPhone">Phone / WhatsApp Number *</label><input type="tel" id="custPhone" required maxlength="30" placeholder="+231..." /></div>
+          <div class="form-group"><label for="custLocation">Location (City / Community) *</label><input type="text" id="custLocation" required maxlength="120" placeholder="e.g., Sinkor, Monrovia" /></div>
+          <div class="form-group"><label for="jobTitle">Work Needed (Job Title) *</label><input type="text" id="jobTitle" required maxlength="120" placeholder="e.g., Fix leaking bathroom pipe" /></div>
+          <div class="form-group"><label for="jobDesc">Detailed Description of Work *</label><textarea id="jobDesc" rows="4" required maxlength="2000" placeholder="Describe the issue, fixtures, or pipe size..."></textarea></div>
+          <div class="form-group"><label for="jobBudget">Estimated Budget (USD or LRD)</label><input type="text" id="jobBudget" maxlength="60" placeholder="e.g., $50 USD" /></div>
+          <button type="submit" class="btn btn-primary">Submit Job for Admin Approval</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="plumber" class="section">
+      <div class="card" style="max-width: 650px; margin: auto;">
+        <h2>Plumber Registration &amp; Eligibility</h2>
+        <div class="alert">You must be approved by Admin (+231 555 828 469) before your profile is visible to customers.</div>
+        <form id="plumberForm">
+          <div class="form-group"><label for="plumbName">Full Name *</label><input type="text" id="plumbName" required maxlength="100" placeholder="e.g., Samuel K." /></div>
+          <div class="form-group"><label for="plumbPhone">Phone / WhatsApp Number *</label><input type="tel" id="plumbPhone" required maxlength="30" placeholder="+231..." /></div>
+          <div class="form-group"><label for="plumbExp">Years of Experience *</label><input type="number" id="plumbExp" required min="0" max="80" placeholder="e.g., 5" /></div>
+          <div class="form-group"><label for="plumbSpec">Specialty *</label><input type="text" id="plumbSpec" required maxlength="160" placeholder="e.g., PVC Wastelines, Bathroom Fixtures, Repairs" /></div>
+          <div class="form-group"><label for="plumbElig">Eligibility / Credentials (License, Trade School, ID Info) *</label><textarea id="plumbElig" rows="3" required maxlength="1500" placeholder="List your plumbing certificates, training, or National ID reference..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Submit Profile for Admin Approval</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <div id="admin-login-box" class="card" style="max-width: 420px; margin: auto; text-align: center;">
+        <h2>Admin Login</h2>
+        <p class="muted" style="margin-bottom: 1rem;">Restricted to Moiwulen M Kanneh</p>
+        <div class="form-group"><label for="adminPin" class="sr-only">Admin PIN</label><input type="password" id="adminPin" placeholder="Enter Admin PIN (Default: admin2026)" autocomplete="current-password" /></div>
+        <button class="btn btn-primary" onclick="loginAdmin()">Unlock Admin Panel</button>
+      </div>
+      <div id="admin-dashboard" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+          <h2>Admin Control Panel</h2>
+          <button class="btn btn-danger" onclick="logoutAdmin()">Lock Panel</button>
+        </div>
+        <h3 style="margin: 1.5rem 0 0.75rem;">Plumber Profiles (Pending &amp; Approved)</h3>
+        <div id="admin-plumbers-list" class="grid"></div>
+        <h3 style="margin: 1.5rem 0 0.75rem;">Customer Jobs (Pending &amp; Approved)</h3>
+        <div id="admin-jobs-list" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="legal" class="section">
+      <div class="card">
+        <h2>Legal Terms, Privacy &amp; Payment Policy</h2>
+        <p><strong>Effective Date:</strong> 2026 | <strong>Platform Owner:</strong> Moiwulen M Kanneh (SOUMAWOLOKanneh)</p>
+        <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border);" />
+        <h3>1. Platform Role &amp; Admin Approval</h3>
+        <p>SOUMAWOLOKanneh acts as a connection platform between customers seeking plumbing services and independent plumbers. All profiles and job listings are subject to manual review and approval by the Admin. Admin reserves the right to reject, suspend, or remove any user or listing.</p><br />
+        <h3>2. Official Contact &amp; Mobile Money Payments</h3>
+        <p>All official platform communications are conducted via WhatsApp at <strong>+231 555 828 469</strong>. Official Mobile Money payments or service fees are processed through <strong>+231 776 008 451</strong> under the registered name <strong>Moiwulen M Kanneh</strong>. Do not send platform fees to any other number.</p><br />
+        <h3>3. Eligibility &amp; Liability Disclaimer</h3>
+        <p>Plumbers must provide accurate eligibility, training, and identification details. Falsifying credentials may result in removal. Customers and plumbers are responsible for agreeing on final scope, materials, and on-site safety before work begins.</p><br />
+        <h3>4. Privacy Policy</h3>
+        <p>Information submitted (names, phone numbers, locations, and credentials) is used to review submissions and connect customers with plumbers. This demo stores information in this browser only; it does not provide secure, shared storage between visitors.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>SOUMAWOLOKanneh</strong> | Managed by Moiwulen M Kanneh</p>
+    <p style="margin-top: 0.4rem;">WhatsApp: +231 555 828 469 | Mobile Money: +231 776 008 451</p>
+    <p style="margin-top: 0.6rem;"><a onclick="showSection('legal')">Terms of Service</a> | <a onclick="showSection('legal')">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    // This standalone demo uses browser-local storage; it is not a shared production database.
+    function loadList(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch (error) {
+        return [];
+      }
+    }
+    let plumbers = loadList('sk_plumbers');
+    let jobs = loadList('sk_jobs');
+    // Demo-only PIN: client-side credentials are visible to visitors and are not secure authentication.
+    const ADMIN_PIN = 'admin2026';
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    function showSection(id, btn) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+      target.classList.add('active');
+      if (btn) {
+        document.querySelectorAll('nav button').forEach(button => button.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderPublic();
+      renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('customerForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const newJob = {
+        id: Date.now(),
+        name: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        location: document.getElementById('custLocation').value.trim(),
+        title: document.getElementById('jobTitle').value.trim(),
+        desc: document.getElementById('jobDesc').value.trim(),
+        budget: document.getElementById('jobBudget').value.trim() || 'Negotiable',
+        status: 'pending'
+      };
+      jobs.push(newJob);
+      localStorage.setItem('sk_jobs', JSON.stringify(jobs));
+      alert('Job submitted! It will appear publicly once approved by Admin.');
+      this.reset();
+      renderAdmin();
+    });
+
+    document.getElementById('plumberForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const newPlumber = {
+        id: Date.now(),
+        name: document.getElementById('plumbName').value.trim(),
+        phone: document.getElementById('plumbPhone').value.trim(),
+        exp: document.getElementById('plumbExp').value,
+        spec: document.getElementById('plumbSpec').value.trim(),
+        elig: document.getElementById('plumbElig').value.trim(),
+        status: 'pending'
+      };
+      plumbers.push(newPlumber);
+      localStorage.setItem('sk_plumbers', JSON.stringify(plumbers));
+      alert('Profile submitted! Admin will review your eligibility before approval.');
+      this.reset();
+      renderAdmin();
+    });
+
+    function renderPublic() {
+      const approvedPlumbers = plumbers.filter(plumber => plumber.status === 'approved');
+      document.getElementById('approved-plumbers-list').innerHTML = approvedPlumbers.length ? approvedPlumbers.map(plumber => `
+        <article class="card">
+          <span class="badge badge-approved">Verified Plumber</span>
+          <h3 style="margin-top:0.5rem;">${escapeHTML(plumber.name)}</h3>
+          <p><strong>Specialty:</strong> ${escapeHTML(plumber.spec)}</p>
+          <p><strong>Experience:</strong> ${escapeHTML(plumber.exp)} years</p>
+          <p><strong>Contact:</strong> ${escapeHTML(plumber.phone)}</p><br />
+          <a class="btn btn-whatsapp" href="https://wa.me/231555828469?text=${encodeURIComponent(`Hello Admin, I want to hire plumber ${plumber.name}`)}" target="_blank" rel="noopener noreferrer">Connect via Admin WhatsApp</a>
+        </article>`).join('') : '<p class="muted">No approved plumbers yet.</p>';
+
+      const approvedJobs = jobs.filter(job => job.status === 'approved');
+      document.getElementById('approved-jobs-list').innerHTML = approvedJobs.length ? approvedJobs.map(job => `
+        <article class="card">
+          <span class="badge badge-approved">Approved Job</span>
+          <h3 style="margin-top:0.5rem;">${escapeHTML(job.title)}</h3>
+          <p><strong>Location:</strong> ${escapeHTML(job.location)}</p>
+          <p><strong>Budget:</strong> ${escapeHTML(job.budget)}</p>
+          <p>${escapeHTML(job.desc)}</p><br />
+          <a class="btn btn-whatsapp" href="https://wa.me/231555828469?text=${encodeURIComponent(`Hello Admin, I am interested in job: ${job.title}`)}" target="_blank" rel="noopener noreferrer">Apply via Admin WhatsApp</a>
+        </article>`).join('') : '<p class="muted">No approved jobs yet.</p>';
+    }
+
+    function loginAdmin() {
+      const pin = document.getElementById('adminPin').value;
+      if (pin === ADMIN_PIN) {
+        document.getElementById('admin-login-box').style.display = 'none';
+        document.getElementById('admin-dashboard').style.display = 'block';
+        renderAdmin();
+      } else {
+        alert('Incorrect Admin PIN.');
+      }
+    }
+
+    document.getElementById('adminPin').addEventListener('keydown', event => {
+      if (event.key === 'Enter') loginAdmin();
+    });
+
+    function logoutAdmin() {
+      document.getElementById('admin-login-box').style.display = 'block';
+      document.getElementById('admin-dashboard').style.display = 'none';
+      document.getElementById('adminPin').value = '';
+    }
+
+    function updateStatus(type, id, status) {
+      if (!['approved', 'rejected', 'pending'].includes(status)) return;
+      if (type === 'plumber') {
+        plumbers = plumbers.map(plumber => plumber.id === id ? { ...plumber, status } : plumber);
+        localStorage.setItem('sk_plumbers', JSON.stringify(plumbers));
+      } else if (type === 'job') {
+        jobs = jobs.map(job => job.id === id ? { ...job, status } : job);
+        localStorage.setItem('sk_jobs', JSON.stringify(jobs));
+      } else return;
+      renderAdmin();
+      renderPublic();
+    }
+
+    function deleteItem(type, id) {
+      if (!confirm('Delete this submission? This cannot be undone.')) return;
+      if (type === 'plumber') {
+        plumbers = plumbers.filter(plumber => plumber.id !== id);
+        localStorage.setItem('sk_plumbers', JSON.stringify(plumbers));
+      } else if (type === 'job') {
+        jobs = jobs.filter(job => job.id !== id);
+        localStorage.setItem('sk_jobs', JSON.stringify(jobs));
+      } else return;
+      renderAdmin();
+      renderPublic();
+    }
+
+    function renderAdmin() {
+      const plumberList = document.getElementById('admin-plumbers-list');
+      if (!plumberList) return;
+      plumberList.innerHTML = plumbers.length ? plumbers.map(plumber => `
+        <article class="card">
+          <span class="badge badge-${escapeHTML(plumber.status)}">${escapeHTML(plumber.status).toUpperCase()}</span>
+          <h3 style="margin-top:0.5rem;">${escapeHTML(plumber.name)}</h3>
+          <p><strong>Phone:</strong> ${escapeHTML(plumber.phone)}</p>
+          <p><strong>Specialty:</strong> ${escapeHTML(plumber.spec)} (${escapeHTML(plumber.exp)} yrs)</p>
+          <p><strong>Eligibility:</strong> ${escapeHTML(plumber.elig)}</p>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="updateStatus('plumber', ${Number(plumber.id)}, 'approved')">Approve</button>
+            <button class="btn btn-danger" onclick="updateStatus('plumber', ${Number(plumber.id)}, 'rejected')">Reject</button>
+            <button class="btn" style="background:#cbd5e1;" onclick="deleteItem('plumber', ${Number(plumber.id)})">Delete</button>
+          </div>
+        </article>`).join('') : '<p>No plumber registrations yet.</p>';
+
+      const jobList = document.getElementById('admin-jobs-list');
+      jobList.innerHTML = jobs.length ? jobs.map(job => `
+        <article class="card">
+          <span class="badge badge-${escapeHTML(job.status)}">${escapeHTML(job.status).toUpperCase()}</span>
+          <h3 style="margin-top:0.5rem;">${escapeHTML(job.title)}</h3>
+          <p><strong>Customer:</strong> ${escapeHTML(job.name)} (${escapeHTML(job.phone)})</p>
+          <p><strong>Location:</strong> ${escapeHTML(job.location)} | <strong>Budget:</strong> ${escapeHTML(job.budget)}</p>
+          <p>${escapeHTML(job.desc)}</p>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="updateStatus('job', ${Number(job.id)}, 'approved')">Approve</button>
+            <button class="btn btn-danger" onclick="updateStatus('job', ${Number(job.id)}, 'rejected')">Reject</button>
+            <button class="btn" style="background:#cbd5e1;" onclick="deleteItem('job', ${Number(job.id)})">Delete</button>
+          </div>
+        </article>`).join('') : '<p>No customer jobs submitted yet.</p>';
+    }
+
+    renderPublic();
+    renderAdmin();
+  </script>
+</body>
+</html>
